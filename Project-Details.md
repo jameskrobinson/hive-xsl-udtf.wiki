@@ -35,7 +35,7 @@ The problem I would like to solve is this:
 
 **How can complex XML be made available to users with a minimum amount of end-user _specifity_, a minimum amount of data duplication and a minimum time-to-market?**
 
-To elaborate on this slightly:
+To elaborate on this:
 
 1. Complex XML: XML with multiple layers of nested, repeating groups. Examples of this are OTC Derivative formats such as FPML, SWML, MxML, Summit XML, FixML and ISO20022;
 2. Avoiding end user _specificty_ - by this, I mean that I want to avoid any solution which is so specific to a business requirement that it can't be reused. So, favouring generic solutions over specific ones where possible;
