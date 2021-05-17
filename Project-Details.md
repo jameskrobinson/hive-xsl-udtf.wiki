@@ -40,6 +40,19 @@ To elaborate on this:
 3. Avoiding data duplication - where possible, have ETL processes referring to the original XML with a minimum number of interim steps that duplicate the data. This will improve both Data Quality and ease recording of Data Lineage;
 4. Minimum time-to-market - the ideal is to be able to meet user requirements with zero code changes and zero rework of existing data;
 
+# Ideal Solution
+
+Ignoring how data ended up in the Lake, the ideal solution would:
+
+1. Allow complex data to be transformed into tabular data at any level in the XML heirarchy. If the complex data contained repeating groups, those groups could (if required) be split into multiple rows;
+2. Allow users to query the data at a particular level in the heirarchy on demand - so the complex -> tabular process above would be run when required, at the level required, not as part of data ingestion. This ensure all users are singing from the same hymnsheet, which has multiple data governance benefits;
+3. Allow users to project their own schema (much like a view) onto the source data;
+4. Do all of the above with minimal maintenance / development overhead;
+
+Consider the diagram below - each user is querying the same dataset, but each one gets back a different view of that data, at a different level of granularity. Users _could_ refer to processes or actual business users.
+
+https://user-images.githubusercontent.com/81356114/118517857-7f2e0380-b72f-11eb-855e-11a6fc969e7b.png
+
 # Solution Options
 
 There are a number of ways to solve the problem outlined above - the list below elaborates on these, and their suitability / feasibility. In order to illustrate some of these approaches, I will use the below mocked-up data structure, loosely based on a Summit swap trade:
