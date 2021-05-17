@@ -51,7 +51,7 @@ Ignoring how data ended up in the Lake, the ideal solution would:
 
 Consider the diagram below - each user is querying the same dataset, but each one gets back a different view of that data, at a different level of granularity. Users _could_ refer to processes or actual business users.
 
-https://user-images.githubusercontent.com/81356114/118517857-7f2e0380-b72f-11eb-855e-11a6fc969e7b.png
+![Ideal solution](https://user-images.githubusercontent.com/81356114/118517857-7f2e0380-b72f-11eb-855e-11a6fc969e7b.png)
 
 # Solution Options
 
