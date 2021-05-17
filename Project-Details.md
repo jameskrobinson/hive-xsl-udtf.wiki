@@ -42,15 +42,20 @@ To elaborate on this:
 
 # Solution Options
 
-There are a number of ways to solve the problem outlined above - the list below elaborates on these, and their suitability / feasibility. In order to illustrate some of these approaches, I will use the below mocked-up data, loosely based on a Summit swap trade:
+There are a number of ways to solve the problem outlined above - the list below elaborates on these, and their suitability / feasibility. In order to illustrate some of these approaches, I will use the below mocked-up data structure, loosely based on a Summit swap trade:
 
 ![Simplified swap trade schema](https://user-images.githubusercontent.com/81356114/118488779-fd7cac80-b713-11eb-8a8e-43ad65e59703.png)
 
-
-
 ### 1. Shred on ingestion
 
-Possibly the simplest approach - use XSLT or xPath to split incoming data into a relational structure as part of the the ingestion process. Whilst very feasible in terms of development, this approach leads to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes.
+Possibly the simplest approach - use XSLT or xPath to split incoming data into a relational structure as part of the the ingestion process. 
+1. A process splits the data for each entity (swap, back office, legs, etc) into a rowset. So, each swap will have 1 "back" row, 2 "leg" rows and n event rows, etc;
+2. Each rowset is written to a table in Hive;
+3. Configs required - table DDL, data load configs, XML to field mappings (XSLT or xPath). These all need to be kept in lock-step.
+
+Whilst very feasible in terms of development, this approach can lead to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes. It also assumes that the XML can easily be mapped to an entity-like structure.
+
+
 
 
 
