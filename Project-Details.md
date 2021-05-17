@@ -37,7 +37,7 @@ The problem I would like to solve is this:
 
 To elaborate on this slightly:
 
-1. Complex XML: XML with multiple layers of nested, repeating groups. Examples of this are OTC Derivative formats such as FPML, SWML, MxML, Summit XMX, FixML and ISO20022;
+1. Complex XML: XML with multiple layers of nested, repeating groups. Examples of this are OTC Derivative formats such as FPML, SWML, MxML, Summit XML, FixML and ISO20022;
 2. Avoiding end user _specificty_ - by this, I mean that I want to avoid any solution which is so specific to a business requirement that it can't be reused. So, favouring generic solutions over specific ones where possible;
 3. Avoiding data duplication - where possible, have ETL processes referring to the original XML with a minimum number of interim steps that duplicate the data. This will improve both Data Quality and ease recording of Data Lineage;
 4. Minimum time-to-market - the ideal is to be able to meet user requirements with zero code changes and zero rework of existing data;
