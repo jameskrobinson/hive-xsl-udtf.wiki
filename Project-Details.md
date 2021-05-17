@@ -53,7 +53,21 @@ Possibly the simplest approach - use XSLT or xPath to split incoming data into a
 2. Each rowset is written to a table in Hive;
 3. Configs required - table DDL, data load configs, XML to field mappings (XSLT or xPath). These all need to be kept in lock-step.
 
-Whilst very feasible in terms of development, this approach can lead to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes. It also assumes that the XML can easily be mapped to an entity-like structure.
+Whilst very feasible in terms of development, this approach can lead to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes. It also assumes that the XML can easily be mapped to an entity-like structure. Note, if this approach is followed, it's extremely important to 
+(a) make the source XML available in Hive, 
+(b) ensure that source and shredded data can be linked (via a key relationship) and 
+(c) ensure that the shredding process can be initiated from a Hive resultset;
+This will allow for ease of re-processing... and, with this approach, regular reprocessing _will_ be required as the schema evolves or the business requirements grow.
+
+### 2. Hive XML Serde
+
+Storing your source XML and exposing it via Hive, using the XML Serde storage handler, is a natural fit for _simple_ XML. However, as the XML increases in complexity, this approach less appealing. This is because a Serde, by design, can only return one row of data per input row. Where we have repeating groups (legs, events, etc) these would be represented as arrays, which have to be further processed using a Hive lateral view explode. As the level of nesting and repeating scales up, getting at the lowest level records will require multiple array processing calls. It's also worth pointing out that any changes in your XML schema, or a need to expose additional fields will require DDL changes and thus increased time-to-market.
+
+### 3. Hive xPath functions and views
+
+Hives built-in xPath UDF's (eg xpath_string) can pull back just about any field from a blob of XML. It's possible to write a "select" statement, containing the all of the xPaths for the data you want to expose, and then wrap this statement up inside a view. Users querying this view would effectively be querying the source XML. There are a few drawbacks to this approach though:
+(a) xPath is not ideal for optional or repeating data sets. 
+
 
 
 
