@@ -40,3 +40,17 @@ To elaborate on this:
 3. Avoiding data duplication - where possible, have ETL processes referring to the original XML with a minimum number of interim steps that duplicate the data. This will improve both Data Quality and ease recording of Data Lineage;
 4. Minimum time-to-market - the ideal is to be able to meet user requirements with zero code changes and zero rework of existing data;
 
+# Solution Options
+
+There are a number of ways to solve the problem outlined above - the list below elaborates on these, and their suitability / feasibility. In order to illustrate some of these approaches, I will use the below mocked-up data, loosely based on a Summit swap trade:
+
+![Simplified swap trade schema](https://user-images.githubusercontent.com/81356114/118488779-fd7cac80-b713-11eb-8a8e-43ad65e59703.png)
+
+
+
+### 1. Shred on ingestion
+
+Possibly the simplest approach - use XSLT or xPath to split incoming data into a relational structure as part of the the ingestion process. Whilst very feasible in terms of development, this approach leads to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes.
+
+
+
