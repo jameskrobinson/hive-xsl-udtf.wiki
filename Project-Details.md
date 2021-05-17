@@ -55,7 +55,7 @@ Consider the diagram below - each user is querying the same dataset, but each on
 
 # Solution Options
 
-There are a number of ways to solve the problem outlined above - the list below elaborates on these, and their suitability / feasibility. In order to illustrate some of these approaches, I will use the below mocked-up data structure, loosely based on a Summit swap trade:
+There are a number of ways to address the problem statement outlined above - the list below elaborates on these ways, and assess their suitability / feasibility compared to the "ideal solution". In order to illustrate some of these approaches, I will use the below mocked-up data structure, loosely based on a Summit swap trade:
 
 ![Simplified swap trade schema](https://user-images.githubusercontent.com/81356114/118488779-fd7cac80-b713-11eb-8a8e-43ad65e59703.png)
 
