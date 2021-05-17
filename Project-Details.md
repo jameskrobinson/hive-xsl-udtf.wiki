@@ -54,9 +54,9 @@ Possibly the simplest approach - use XSLT or xPath to split incoming data into a
 3. Configs required - table DDL, data load configs, XML to field mappings (XSLT or xPath). These all need to be kept in lock-step.
 
 Whilst very feasible in terms of development, this approach can lead to a number of the issues alluded to previously - rigidity, the need to re-process source data regularly, multiple versions of the truth, long time-to-market for changes. It also assumes that the XML can easily be mapped to an entity-like structure. Note, if this approach is followed, it's extremely important to 
-(a) make the source XML available in Hive, 
-(b) ensure that source and shredded data can be linked (via a key relationship) and 
-(c) ensure that the shredding process can be initiated from a Hive resultset;
+* make the source XML available in Hive, 
+* ensure that source and shredded data can be linked (via a key relationship) and 
+* ensure that the shredding process can be initiated from a Hive resultset;
 This will allow for ease of re-processing... and, with this approach, regular reprocessing _will_ be required as the schema evolves or the business requirements grow.
 
 ### 2. Hive XML Serde
@@ -68,9 +68,9 @@ A benefit of this approach however, is the ability to have multiple tables expos
 ### 3. Hive xPath functions and views
 
 Hives built-in xPath UDF's (eg xpath_string) can pull back just about any field from a blob of XML. It's possible to write a "select" statement, containing the all of the xPaths for the data you want to expose, and then wrap this statement up inside a view. Users querying this view would effectively be querying the source XML. There are a few drawbacks to this approach though:
-(a) xPath is not ideal for optional or repeating data sets - flattening such elements would require a loop and multiple passes over the same data;
-(b) Performance - combining many xPath calls with large XML strings is (in my experience) an order-of-magniture slower than an XSLT-based approach;
-(c) Most of the drawbacks of the Serde approach above also apply to the xPath-based approach, as does the single-version-of-the-truth benefit of the Serde approach. The xPath approach is more end-user friendly however, assuming that it's possible for users to stand-up their own queries and views more easily than creating new tables.
+* xPath is not ideal for optional or repeating data sets - flattening such elements would require a loop and multiple passes over the same data;
+* Performance - combining many xPath calls with large XML strings is (in my experience) an order-of-magniture slower than an XSLT-based approach;
+* Most of the drawbacks of the Serde approach above also apply to the xPath-based approach, as does the single-version-of-the-truth benefit of the Serde approach. The xPath approach is more end-user friendly however, assuming that it's possible for users to stand-up their own queries and views more easily than creating new tables.
 
 ### 4. Spark and NiFi
 
