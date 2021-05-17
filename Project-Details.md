@@ -2,25 +2,51 @@ This page outlines the rationale behind this project, its aims and the various o
 
 Be aware that this project is merely a proof-of-concept, so at time will appear a bit rough-around-the-edeges!
 
-# Rationale
+# Background and Problem Statement
 
-My experience of Data Lakes, Data Warehouses and Data 'Meshes' in the financial sector has consistently shown that despite JSON being the de-facto standard in front-end sytems, XML is alive and well for inter-system messaging, and used as a basis for all kinds of reporting. As a result, Data Lakes typically store massive amounts of XML-based data, often sourced from multiple operational systems, and almost always with disparate, systems-specific schemas. ETL processes are created in the Lakes in order to validate, shred, conform, quality-check and propagate the data, to all manner of consumers - data analysts, data scientists, BI tools, regulatory reporting tools. But, whatever the end state of the data, it's safe to assume there will be source-flavoured XML in a filesystem, available to Apache Hive (or similar) and a plethora of further refinements of the same data is it passes through various ETL steps.
+My experience of Data Lakes, Data Warehouses and Data 'Meshes' in the financial sector has consistently shown that despite JSON being the de-facto standard in front-end systems, XML is alive and well for inter-system messaging, and used as a basis for all kinds of reporting. As a result, Data Lakes typically store massive amounts of XML-based data, often sourced from multiple operational systems, and almost always with disparate, systems-specific schemas. ETL processes are created in the Lakes in order to validate, shred, conform, quality-check and propagate the data, to all manner of consumers - data analysts, data scientists, BI tools, regulatory reporting tools. But, whatever the end state of the data, it's safe to assume there will be source-flavoured XML in a filesystem, available to Apache Hive (or similar) and a plethora of further refinements of the same data is it passes through various ETL steps.
 
-So:
+Hadoop, Hive, and the associated Big Data eco-system has multiple approaches for working with XML - Hive XML Serde, Hive xpath UDF's, Sparks native XML processing ability, Apache NiFi transformers, etc. However, all of these approaches either:
+
+* assume a relatively simple, flat XML structure, or; 
+* require the XML to be processed into a simpler structure, resulting in multiple copies of the same data and thus, multiple versions of the truth!
+
+So, we have:
 
 * Multiple feeds of XML data into the Lake;
 * Multiple disparate XML formats;
 * Multiple ETL pipelines processing the data, copying and manipulating it along the way;
 * Multiple end-points where the ETL results can be consumed from - over time, these end-points become more and more specific, and therefore less capable of supporting a new business requirement;
 
-All of this can lead to an extremely brittle environment, due to multiple copies of the same data, flavoured to suit a particular end-point, existing. Integral data governance tasks such as 
+All of this can lead to an extremely brittle environment, due to multiple copies of the same data, flavoured to suit a particular end-point, existing. Integral data governance tasks such as:
+ 
 * DQ checks;
 * data lineage;
 * source-to-Lake population reconciling;
 * field level reconciliations; etc 
-all become more cumbersome. 
+
+...all become more cumbersome and error-prone. 
 
 At the same time, Data Engineering tasks such building new pipelines, modifying existing ones or just knowing which version for the data to actually work with becomes more difficult. For example, adding new fields into one pipelines might require re-ingesting source data, which can then inadvertently impact other pipelines. 
+
+All of these issues can be avoided with good governance and effective design. But, even with good governance and design, there is still going to be a perception, from end users, that getting the data they want can be a cumbersome process which is espeically frustrating as they know the data is there, it's just not been exposed in a way that suits them.
+
+The problem I would like to solve is this:
+
+**_How can complex XML be made available to users with a minimum amount of end-user specifity, a minimum amount of data duplication and a minimum time-to-market? _**
+
+To elaborate on this slightly:
+
+1. Complex XML: XML with multiple layers of nested, repeating groups. Examples of this are OTC Derivative formats such as FPML, SWML, MxML, Summit XMX, FixML and ISO20022;
+2. Avoiding end user specificty - by this, I mean that I want to avoid any solution which is so specific to a business requirement that it can't be reused. So, favouring generic solutions over specific ones where possible;
+3. Avoiding data duplication - where possible, have ETL processes referring to the original XML with a minimum number of interim steps that duplicate the data. This will improve both Data Quality and ease recording of Data Lineage;
+4. Minimum time-to-market - the ideal is to be able to meet user requirements with zero code changes and zero rework of existing data;
+
+
+
+
+
+
 
 
 
