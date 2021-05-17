@@ -101,7 +101,7 @@ Hive's "transform" function allows for external data processing to take place, b
 
 ### 6. Hive UDTF and XSLT
 
-This is my favoured approach. Hive allows for the creation of User Defined Table Functions, which are passed query inputs (i.e. parameters and rows of data) and can return a matrix for typed results, almost indistinguishable from a table. XSLT allows for arbitary transformation of XML data into just about anything. The combination of these somewhat under-utilised technologies opens up a world of possibility for interesting data manipulation, which the next section of this document will explore.
+This is my favoured approach. Hive allows for the creation of User Defined Table Functions, which are passed query inputs (i.e. parameters and rows of data) and can return a matrix of typed results, almost indistinguishable from a table. XSLT allows for arbitrary transformation of XML data into just about anything. The combination of these somewhat under-utilised technologies opens up a world of possibility for interesting data manipulation, which the next section of this document will explore.
 
 A brief into to UDTF's is available here:
 https://cwiki.apache.org/confluence/display/Hive/DeveloperGuide+UDTF
