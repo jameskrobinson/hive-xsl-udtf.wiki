@@ -63,10 +63,16 @@ This will allow for ease of re-processing... and, with this approach, regular re
 
 Storing your source XML and exposing it via Hive, using the XML Serde storage handler, is a natural fit for _simple_ XML. However, as the XML increases in complexity, this approach less appealing. This is because a Serde, by design, can only return one row of data per input row. Where we have repeating groups (legs, events, etc) these would be represented as arrays, which have to be further processed using a Hive lateral view explode. As the level of nesting and repeating scales up, getting at the lowest level records will require multiple array processing calls. It's also worth pointing out that any changes in your XML schema, or a need to expose additional fields will require DDL changes and thus increased time-to-market.
 
+A benefit of this approach however, is the ability to have multiple tables exposing different views of the same data, reducing redundancy and enforcing a single-version-of-the-truth approach.
+
 ### 3. Hive xPath functions and views
 
 Hives built-in xPath UDF's (eg xpath_string) can pull back just about any field from a blob of XML. It's possible to write a "select" statement, containing the all of the xPaths for the data you want to expose, and then wrap this statement up inside a view. Users querying this view would effectively be querying the source XML. There are a few drawbacks to this approach though:
-(a) xPath is not ideal for optional or repeating data sets. 
+(a) xPath is not ideal for optional or repeating data sets - flattening such elements would require a loop and multiple passes over the same data;
+(b) Performance - combining many xPath calls with large XML strings is (in my experience) an order-of-magniture slower than an XSLT-based approach;
+(c) Most of the drawbacks of the Serde approach above also apply to the xPath-based approach, as does the single-version-of-the-truth benefit of the Serde approach. The xPath approach is more end-user friendly however, assuming that it's possible for users to stand-up their own queries and views more easily than creating new tables.
+
+### 4. Spark and NiFi
 
 
 
