@@ -47,7 +47,8 @@ Ignoring how data ended up in the Lake, the ideal solution would:
 1. Allow complex data to be transformed into tabular data at any level in the XML heirarchy. If the complex data contained repeating groups, those groups could (if required) be split into multiple rows;
 2. Allow users to query the data at a particular level in the heirarchy on demand - so the complex -> tabular process above would be run when required, at the level required, not as part of data ingestion. This ensure all users are singing from the same hymnsheet, which has multiple data governance benefits;
 3. Allow users to project their own schema (much like a view) onto the source data;
-4. Do all of the above with minimal maintenance / development overhead;
+4. Do all of the above with the minimal amount of maintenance / development overhead and maximum ease in intergrating new data sources, schemas, etc;
+5. For the sake of simplicity, we'll leave DQ, lineage, reconciliation, etc out of the requirements for now, apart from stressing that the simpler the solution the easier (and more robust) the governance.
 
 Consider the diagram below - each user is querying the same dataset, but each one gets back a different view of that data, at a different level of granularity. Users _could_ refer to processes or actual business users.
 
@@ -82,7 +83,7 @@ A benefit of this approach however, is the ability to have multiple tables expos
 
 Hives built-in xPath UDF's (eg xpath_string) can pull back just about any field from a blob of XML. It's possible to write a "select" statement, containing the all of the xPaths for the data you want to expose, and then wrap this statement up inside a view. Users querying this view would effectively be querying the source XML. There are a few drawbacks to this approach though:
 * xPath is not ideal for optional or repeating data sets - flattening such elements would require a loop and multiple passes over the same data;
-* Performance - combining many xPath calls with large XML strings is (in my experience) an order-of-magniture slower than an XSLT-based approach;
+* Performance - combining many xPath calls with large XML strings is (in my experience) an order-of-magnitude slower than an XSLT-based approach;
 * Most of the drawbacks of the Serde approach above also apply to the xPath-based approach, as does the single-version-of-the-truth benefit of the Serde approach. The xPath approach is more end-user friendly however, assuming that it's possible for users to stand-up their own queries and views more easily than creating new tables.
 
 ### 4. Spark and NiFi
