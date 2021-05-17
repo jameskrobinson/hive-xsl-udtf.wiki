@@ -42,15 +42,17 @@ To elaborate on this:
 
 # Ideal Solution
 
-Ignoring how data ended up in the Lake, the ideal solution would:
+Ignoring how data ended up in the Lake, and assuming the original XML data is available to query via Hive, the ideal solution would:
 
-1. Allow complex data to be transformed into tabular data at any level in the XML heirarchy. If the complex data contained repeating groups, those groups could (if required) be split into multiple rows;
-2. Allow users to query the data at a particular level in the heirarchy on demand - so the complex -> tabular process above would be run when required, at the level required, not as part of data ingestion. This ensure all users are singing from the same hymnsheet, which has multiple data governance benefits;
+1. Allow complex data to be transformed into tabular format at any level in the XML hierarchy. If the complex data contained repeating groups, those groups could (if required) be split into multiple rows;
+2. Allow users to query the data at a particular level in the hierarchy on demand - so the complex -> tabular process above would be run when required, at the level required, not as part of data ingestion. This ensure all users are singing from the same hymn sheet, which has multiple data governance benefits;
 3. Allow users to project their own schema (much like a view) onto the source data;
-4. Do all of the above with the minimal amount of maintenance / development overhead and maximum ease in intergrating new data sources, schemas, etc;
-5. For the sake of simplicity, we'll leave DQ, lineage, reconciliation, etc out of the requirements for now, apart from stressing that the simpler the solution the easier (and more robust) the governance.
+4. Allow users (in this case, power users, data analysts, etc) to interactively query the data and to get near-real-time results. So, the requirement is for more than just an ETL pipeline;
+5. Do all of the above with the minimal amount of maintenance / development overhead and maximum ease of integrating new data sources, schemas, etc;
+6. For the sake of simplicity, we'll leave DQ, lineage, reconciliation, etc out of the requirements for now, apart from stressing that the simpler the solution the easier (and more robust) the governance;
+7. A nice-to-have is for the columns within the returned rows to be typed. However, it's assumed that for an initial proof-of-concept, returning most columns as strings is acceptable;
 
-Consider the diagram below - each user is querying the same dataset, but each one gets back a different view of that data, at a different level of granularity. Users _could_ refer to processes or actual business users.
+Consider the diagram below - each user is querying the same source dataset, but each one gets back a different view of that data, at a different level of granularity. Users _could_ refer to processes or actual business users.
 
 ![Ideal solution](https://user-images.githubusercontent.com/81356114/118517857-7f2e0380-b72f-11eb-855e-11a6fc969e7b.png)
 
@@ -87,6 +89,28 @@ Hives built-in xPath UDF's (eg xpath_string) can pull back just about any field 
 * Most of the drawbacks of the Serde approach above also apply to the xPath-based approach, as does the single-version-of-the-truth benefit of the Serde approach. The xPath approach is more end-user friendly however, assuming that it's possible for users to stand-up their own queries and views more easily than creating new tables.
 
 ### 4. Spark and NiFi
+
+Spark and Nifi present a number of different ways of shredding, flattening and persisting complex XML. Nifi has XSLT transformers which can be plugged into a source and a Hive sink. It includes excellent Data Lineage features, and allows for multiple pipelines to be chained together. Whilst extremely powerful, it is very much geared towards ETL rather than online data analysis. 
+
+Spark, as a distributed data processing engine, and one that's very much symbiotic with Hive is very much a contender. The excellent Spark XML utilities library (https://github.com/elsevierlabs-os/spark-xml-utils) lets a user harness the massive computing power of Spark to perform XML transformations at scale. It can be used to split complex XML any way you want, and the Spark shell means it can be used interactively, with data sourced from Hive. My only reservation is that working with Spark (even via Spark SQL) is a bit of a paradign shift for anyone unfamiliar with it. Data analysts are more likely to be comfortable with SQL than Scala. However, there's enough symbiosis for me to want to explore a Spark solution further... more on this later.
+
+
+### 5. Python and Hive transformations
+
+Hive's "transform" function allows for external data processing to take place, by allowing Unix commands / scripts to be executed and the results piped back to Hive. It would be possible to create XML -> tabular logic in Python, or any other language for that matter, and then call this from Hive. This would be a good way to leverage existing transformations and get something running very quickly. However, the loose coupling (Hive -> shell -> ??? -> Hive) is a bit clunky and thus likely to be error prone, and, compared to the favoured solution below, difficult to unit test or system test end-to-end.
+
+### 6. Hive UDTF and XSLT
+
+This is my favoured approach. Hive allows for the creation of User Defined Table Functions, which are passed query inputs (i.e. parameters and rows of data) and can return a matrix for typed results, almost indistinguishable from a table. XSLT allows for arbitary transformation of XML data into just about anything. The combination of these somewhat under-utilised technologies opens up a world of possibility for interesting data manipulation, which the next section of this document will explore.
+
+A brief into to UDTF's is available here:
+https://cwiki.apache.org/confluence/display/Hive/DeveloperGuide+UDTF
+
+However, far more useful than this (and, serving as the basis of my UDTF) is the excellent CyberAgent JQ UDTF:
+https://github.com/CyberAgent/hive-jq-udtf
+
+XSLT is far more esoteric these days than it was 10 to 15 years ago. It's an extremely mature, powerful and flexible way of transforming XML, unmatched in the JSON world. Saxon is the de-facto XSLT library:
+https://www.saxonica.com/welcome/welcome.xml
 
 
 
