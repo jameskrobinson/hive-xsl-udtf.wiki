@@ -1,5 +1,3 @@
-# Introduction
-
 This page steps through a number of example uses of the XSL UTDF. All of the XSL templates used, and the sample input data, is available in the repository.
 
 ### 1. Basic XSL template, demonstrating repeating groups
@@ -18,4 +16,7 @@ Take note of the following:
 * The column and row separator values default to TAB and NEWLINE. These can be overridden if required (more on this later);
 * The level at which the template is going to operate is EVENT - this tells the template what node set to find and iterate over. It will find all occurrences of EVENT in the source XML;
 
+Below is an example of the UDTF in action, using the above Trade XML and the above Trade XML -> Event XSL:
+
+`select xsltable(xml_text,'/home/james_k_robinson/xsl/EVENT_to_csv.xsl') from summit.trade_xml t where t.trade_id = '123456LQ' limit 10`
 
