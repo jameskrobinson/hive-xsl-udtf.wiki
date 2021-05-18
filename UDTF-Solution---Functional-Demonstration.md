@@ -4,72 +4,18 @@ This page steps through a number of example uses of the XSL UTDF. All of the XSL
 
 ### 1. Basic XSL template, demonstrating repeating groups
 
-<SWAP>
-	<Env TYPE="EntList" SINGLE="Y">
-	<Back TYPE="EntList" SINGLE="Y">
-	<TrSsiPairs TYPE="EntList" SINGLE="N"/>
-	<Assets TYPE="EntList" SINGLE="N">
-		<ASSET>
-			<dmAssetId>00045678</dmAssetId>
-			<dmOwnerTable>SWAP</dmOwnerTable>
-			<TradeId>123456LQ</TradeId>
-			...
-			<Events TYPE="EntList" SINGLE="N">
-				<EVENT>
-					<Date>20010301</Date>
-					<ADate>20010301</ADate>
-					<LinkEv TYPE="Numeric"/>
-					<Type>NTL</Type>
-					<Ccy>GBP</Ccy>
-					<Amount TYPE="Numeric">-3457500.0</Amount>
-					<RiskId/>
-					<EvStyle TYPE="Numeric"/>
-					<BDate>     SUN</BDate>
-					<CDate>     SUN</CDate>
-					<EventCal/>
-					<EventBDRule/>
-				</EVENT>
-				<EVENT>
-					<Date>20010301</Date>
-					<ADate/>
-					<LinkEv TYPE="Numeric"/>
-					<Type>OFF</Type>
-					<Ccy>GBP</Ccy>
-					<Amount TYPE="Numeric">0.0</Amount>
-					<RiskId/>
-					<EvStyle TYPE="Numeric"/>
-					<BDate>     SUN</BDate>
-					<CDate>     SUN</CDate>
-					<EventCal/>
-					<EventBDRule/>
-				</EVENT>
-				...
-			</Events>
-		</ASSET>
-		<ASSET>
-			<dmAssetId>00045679</dmAssetId>
-			<dmOwnerTable>SWAP</dmOwnerTable>
-			<TradeId>123456LQ</TradeId>
-			...
-			<Events TYPE="EntList" SINGLE="N">
-				<EVENT>
-					<Date>19991221</Date>
-					<ADate>19991221</ADate>
-					<LinkEv TYPE="Numeric"/>
-					<Type>FEE</Type>
-					<Ccy>GBP</Ccy>
-					<Amount TYPE="Numeric">-358000.0</Amount>
-					<RiskId/>
-					<EvStyle TYPE="Numeric"/>
-					<BDate>20010301</BDate>
-					<CDate>20080301</CDate>
-					<EventCal/>
-					<EventBDRule/>
-				</EVENT>
-			</Events>
-		</ASSET>
-	</Assets>
-	<SDTradeLink TYPE="EntList" SINGLE="Y"/>
-	<Break TYPE="EntList" SINGLE="Y">
-	<TradeCorpActList TYPE="EntList" SINGLE="N"/>
-</SWAP>
+Assume we have XML in the format below is a table in Hive, and we can retrieve it with a select statement.
+
+![Swap with events](https://user-images.githubusercontent.com/81356114/118636996-3b89d700-b7cd-11eb-96a1-184e7346332c.PNG)
+
+In order to pull back the "Event" records in tabular format, we've created an XSL template that loops through all event nodes and outputs the required data, one row per node. The template below will do this, and it also pulls back some additional data from two levels up in the node hierarchy in order to be able to identify where the events came from:
+
+![Swap events XSL](https://user-images.githubusercontent.com/81356114/118637529-d2569380-b7cd-11eb-9453-b401f92525a8.PNG)
+
+Take note of the following:
+
+* The header row defines the output column names and data type which will be returned to Hive;
+* The column and row separator values default to TAB and NEWLINE. These can be overridden if required (more on this later);
+* The level at which the template is going to operate is EVENT - this tells the template what node set to find and iterate over. It will find all occurrences of EVENT in the source XML;
+
+
