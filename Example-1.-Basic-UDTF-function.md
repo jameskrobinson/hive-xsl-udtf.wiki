@@ -57,7 +57,7 @@ For the most part, the LATERAL VIEW allows the UDFT output to be used in exacty 
 
 ![misc basic examples](https://user-images.githubusercontent.com/81356114/118692930-79552280-b802-11eb-988d-fbc010e5649a.PNG)
 
-The next example shows how the UDTF can be used for more interesting data analysis tasks.
+This concludes the overview of the basic UDFT functionality. The next example shows how the UDTF can be used for more interesting data analysis tasks.
 
 
 
