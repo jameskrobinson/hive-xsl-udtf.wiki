@@ -1,6 +1,6 @@
-This page steps through a number of example uses of the XSL UTDF. All of the XSL templates used, and the sample input data, is available in the repository.
+This page outlines the most basic use of the XSL UTDF by means of an example. All of the XSL templates used in this and subsequent examples, and the sample input data, is available in the repository.
 
-### 1. Basic XSL template, demonstrating repeating groups
+### Basic XSL template, demonstrating repeating groups
 
 Assume we have XML in the format below in a table in Hive, and we can retrieve it with a select statement.
 
