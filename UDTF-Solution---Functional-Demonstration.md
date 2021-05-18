@@ -4,7 +4,7 @@ This page steps through a number of example uses of the XSL UTDF. All of the XSL
 
 ### 1. Basic XSL template, demonstrating repeating groups
 
-Assume we have XML in the format below is a table in Hive, and we can retrieve it with a select statement.
+Assume we have XML in the format below in a table in Hive, and we can retrieve it with a select statement.
 
 ![Swap with events](https://user-images.githubusercontent.com/81356114/118636996-3b89d700-b7cd-11eb-96a1-184e7346332c.PNG)
 
