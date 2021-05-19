@@ -1,4 +1,4 @@
-### 1. Name-value pairs
+### Name-value pairs
 
 Converting XML to name-value pairs (NVP's) is something I regularly do, in order to simplify tasks such as data reconciliation (difficult with complex XML, easy with NVP's) and determining frequency of field usage.
 
