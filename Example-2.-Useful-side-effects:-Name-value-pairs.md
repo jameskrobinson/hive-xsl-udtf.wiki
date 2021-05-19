@@ -14,7 +14,7 @@ Being able to slot a generic XML to NVP template into Hive collapses this whole 
 
 ![XML to NVP template](https://user-images.githubusercontent.com/81356114/118800149-7e17e600-b897-11eb-9c90-01a036bf12a4.PNG)
 
-The snippet of the template above show that it will output two columns - nameField and valueField. Here it is in action, using the same Summit XML from the first example:
+The snippet of the template above shows that it will output two columns - nameField and valueField. Here it is in action, using the same Summit XML from the first example:
 
 `select xsltable(xml_text,'/home/james_k_robinson/xsl/xml_to_nvp.xsl') from summit.trade_xml t where t.trade_id = '123456LQ';`
 
@@ -28,7 +28,9 @@ This is the original FPML swap as NVP's:
 
 ![FPML NVPs](https://user-images.githubusercontent.com/81356114/118804968-44e27480-b89d-11eb-8878-b3cd311e91df.PNG)
 
-There are two types of reconcilliation that can be undertaken - field populations and field values. The below shows the field population rec process, where it reveals that I deleted one of the notional fields from the modified XML:
+Notice that this is using the same template as used previously for transforming Summit XML - the NVP XSL is completely generic and can be used with any XML data.
+
+There are two types of reconciliation that can be undertaken - field populations and field values. The below shows the field population rec process, where it reveals that I deleted one of the notional fields from the modified XML:
 
 `select a.namefield from `
 `(select xsltable(xml_text,'/home/james_k_robinson/xsl/xml_to_nvp.xsl') from fpml.trade_xml t where t.trade_id = 'TW9235') a`
