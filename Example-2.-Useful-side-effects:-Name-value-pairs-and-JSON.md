@@ -18,6 +18,6 @@ The snippet of the template above show that it will output two columns - nameFie
 
 `select xsltable(xml_text,'/home/james_k_robinson/xsl/xml_to_nvp.xsl') from summit.trade_xml t where t.trade_id = '123456LQ';`
 
-![NVP query](https://user-images.githubusercontent.com/81356114/118800582-fa122e00-b897-11eb-8777-ecb66d9b6a36.PNG)
+![NVP query](https://user-images.githubusercontent.com/81356114/118800773-304fad80-b898-11eb-8d4d-cba884736f36.PNG)
 
 
