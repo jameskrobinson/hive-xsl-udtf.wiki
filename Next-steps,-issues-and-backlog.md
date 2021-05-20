@@ -21,3 +21,4 @@
 * Test combination of the UDFT, xPath UDF's and XML Serde!
 * Test with various Storage Handlers;
 * Test with Impala / other Hive-like parts of Hadoop;
+* Test with, and make use of, the Enterprise Edition of Saxon;
