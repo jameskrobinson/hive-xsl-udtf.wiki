@@ -15,7 +15,7 @@ The first example on page 1 was retieving Summit EVENT data from a blob of Summi
 
 ![generic_event_to_csv](https://user-images.githubusercontent.com/81356114/119005599-7e8faa00-b987-11eb-9b29-5229a62a3450.PNG)
 
-Take node:
+Take note:
 * COL_SEP lets the user supply a field separator. ROW_SEP can also be supplied, but the default of NEWLINE generally works fine;
 * NODE_LEVEL tells the XSL file what level to iterate over;
 * DEEP_COPY is used when a node contains an element which is a repeating group - we'll see some of these later. If it's set to YES, the repeating group will be retrieved as a blob of XML;
