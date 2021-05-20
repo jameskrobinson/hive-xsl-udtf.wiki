@@ -22,7 +22,7 @@ The pretty-printed output looks as follows:
 
 It's also possible to convert JSON to XML. It is necessary enclose the JSON is opening and closing XML tags however. For example, if I have the JSON shown above, I need to put it inside an <xml> tag:
 
-![json_as_xml](https://user-images.githubusercontent.com/81356114/118982694-95c49c80-b973-11eb-94b7-04c035afb1f6.PNG)
+![json_as_xml](https://user-images.githubusercontent.com/81356114/118985149-1e443c80-b976-11eb-9d50-e10be66dad55.PNG)
 
 Assuming we have this data in a table, converting from JSON to XML is done as follows:
 
