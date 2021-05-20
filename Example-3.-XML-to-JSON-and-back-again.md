@@ -36,7 +36,7 @@ Note this following:
 	    `<xsl:copy-of select="json-to-xml(.)"/>`
 	`</xsl:template>`
 
-* With a bit of work, it's possible to get the JSON back into much the same format as the source XML shown earlier. But that's outside of the scope of this PoC;
+* With a bit of work, it's possible to get the JSON back into much the same format as the source XML (FPML) shown earlier. But that's outside of the scope of this PoC;
 * We pass a parameter, OUTPUT_METHOD=xml, to the UDTF. This is to tell Saxon that we expect the output to be XML, which is not normally the case (the default output method used by the UDTF is "text");
 
 ### 3. JSON to CSV
