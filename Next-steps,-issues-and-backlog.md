@@ -3,6 +3,7 @@
 * Add support for date, datetime / timestamp and decimal / money data types;
 * More unit tests, general unit test tidy up;
 * Improved error handling and logging;
+* For XSD -> XSL process, determine data types from the XSD;
 
 ### Should:
 * Create a single XSD -> XSLT convertor, which works for any flavour of XSD;
