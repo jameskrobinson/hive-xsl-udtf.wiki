@@ -10,7 +10,7 @@ You will recall we used this mocked up Summit ERD earlier, to illustrate the kin
 
 ![Simplified swap trade schema](https://user-images.githubusercontent.com/81356114/118488779-fd7cac80-b713-11eb-8a8e-43ad65e59703.png)
 
-We have XML that has this hierarchy in place, and we've queried it in a number of ways. But, each time we did this, we either told the UDFT what the schema was (via the HiveHeader string) or we let the XSL figure out the schema from the data itself. The XSD approach differs from this, and works as follows:
+We have XML that has this hierarchy in place, and we've queried it in a number of ways. But, each time we did this, we either told the UDTF what the schema was (via the HiveHeader string) or we let the XSL figure out the schema from the data itself. The XSD approach differs from this, and works as follows:
 
 * User submits a select query, including a call to the UTDF:
 
