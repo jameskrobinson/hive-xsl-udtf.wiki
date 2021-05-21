@@ -1,4 +1,4 @@
-The Hive XSL UDTF is a proof-of-concept project, to explore to capabilities of Hive UDTF's and to see whether a UDTF, in combination with an XSL parser, can solve a number of common issues found when processing complex XML in Hive.
+The Hive XSL UDTF is a proof-of-concept project, to explore the capabilities of Hive UDTF's and to see whether a UDTF, in combination with an XSL parser, can solve a number of common issues found when processing complex XML in Hive.
 
 In its current form, it allows a Hive user to do the following:
 
