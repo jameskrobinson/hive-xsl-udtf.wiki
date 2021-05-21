@@ -19,9 +19,9 @@ To gain an understanding of the UDTF, and the motivations behind it, please read
 
 [Project background](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Project-Background-and-Solution-Options)
 
-[Example 1 - basic usage](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Project-Background-and-Solution-Options)
+[Example 1 - basic usage](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-1.-Basic-UDTF-function)
 
-[Example 2 - name value pairs](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Project-Background-and-Solution-Options)
+[Example 2 - name value pairs](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-2.-Useful-side-effects:-Name-value-pairs)
 
 [Example 3 - working with JSON](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-3.-XML-to-JSON-and-back-again)
 
