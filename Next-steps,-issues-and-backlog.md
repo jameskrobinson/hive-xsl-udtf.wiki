@@ -23,3 +23,4 @@
 * Test with various Storage Handlers;
 * Test with Impala / other Hive-like parts of Hadoop;
 * Test with, and make use of, the Enterprise Edition of Saxon;
+* See if I can get it to work with FixML;
