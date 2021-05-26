@@ -16,6 +16,9 @@
 * A JOLT version of the UDTF: https://github.com/bazaarvoice/jolt ;
 * Create a set of DDL / view creation scripts based on the XSD;
 * Figure out how basic Data Lineage could be supported;
+* Be able to pass the XSL file or XSD file parameter as a dynamic value. Right now it's a constant. If it was dynamic you could use a lookup table of XML-> XSL file which would be useful for all kinds of things;
+* Similar to above, pass the XSL / XSD as a string, allowing us to store these values in a table rather than on the filesystem;
+* And, similar to the above, check how files can be stored in HDFS / S3 bucket / GS / etc instead of local filesystems;
 
 ### Would:
 * Performance testing and volume testing... need data and an environment!
