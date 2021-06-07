@@ -13,7 +13,7 @@ It has been tested with Finastra Summit XML, SWIFT ISO 20022 XML and ISDA's FPML
 Though it works as expected, please keep in mind:
 
 * It's a proof-of-concept and thus a bit rough around the edges!
-* It's a work in progress - see the "backlog" page for things I plan to do, and their priority;
+* It's a work in progress - see the [backlog](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Next-steps,-issues-and-backlog) page for things I plan to do, and their priority;
 
 To gain an understanding of the UDTF, and the motivations behind it, please read through the following pages:
 
