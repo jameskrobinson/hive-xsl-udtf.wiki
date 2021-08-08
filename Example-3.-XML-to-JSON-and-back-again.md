@@ -58,8 +58,7 @@ Results:
 
 It's possible to use XSL to transform JSON into XML, XML to JSON and JSON to just about anything else. The ability to do this within Hive, where your JSON or XML data resides, will hopefully save you a lot of time, and reduce the amount of copying / pasting / needlessly converting you do on a daily basis.
 
-
-
+Next section: [Example 4](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-4.-Abandon-schemas-with-csv)
 
 
 
