@@ -70,7 +70,7 @@ Whilst this approach gives a fair amount of flexibility, it has a few drawbacks:
 
 So, is there a way to retrieve data, in a generic, scheme-on-demand way? Yes - this is the topic of example 5.
 
-
+Next section: [Example 5](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-5.-Dynamic-schema-on-read)
 
 
 
