@@ -53,6 +53,6 @@ This shows that I changed the value of the TradeId and one of the cashflow start
 
 `...on a.namefield = b.namefield where a.valuefield <> b.valuefield and a.namefield not like '%tradeId%';`
 
-
+Next section: [Example 3](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-3.-XML-to-JSON-and-back-again)
 
 
