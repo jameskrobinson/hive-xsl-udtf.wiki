@@ -82,7 +82,7 @@ As with the ISO example, you can query at other node levels (in this case, the c
 
 This concludes the examples of the UDTF's functionality.
 
-
+Feel free to have a look at the [backlog](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Next-steps,-issues-and-backlog).
 
 
 
