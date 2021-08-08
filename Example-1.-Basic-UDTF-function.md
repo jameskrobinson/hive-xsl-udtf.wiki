@@ -59,7 +59,7 @@ For the most part, the LATERAL VIEW allows the UDFT output to be used in exacty 
 
 This concludes the overview of the basic UDFT functionality. The next example shows how the UDTF can be used for more interesting data analysis tasks.
 
-
+Next section: [Example 2](https://github.com/jameskrobinson/hive-xsl-udtf/wiki/Example-2.-Useful-side-effects:-Name-value-pairs)
 
 
 
