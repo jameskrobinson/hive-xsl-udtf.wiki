@@ -1,4 +1,4 @@
-This page outlines the most basic use of the XSL UTDF by means of an example. All of the XSL templates used in this and subsequent examples, and the sample input data, is available in the repository.
+This page outlines the most basic use of the XSL UDTF by means of an example. All of the XSL templates used in this and subsequent examples, and the sample input data, is available in the repository.
 
 ### Basic XSL template, demonstrating repeating groups
 
@@ -20,7 +20,7 @@ Before using the function in anger, ensure it's been added to Hive, and look at 
 
 ![Function describe](https://user-images.githubusercontent.com/81356114/118690723-3b56ff00-b800-11eb-92de-109c2a7d9103.PNG)
 
-* The first parameter, XML, will either be a column that contains SQL, retrieved from a table, or supplied as a string
+* The first parameter, XML, will either be a column that contains XML, retrieved from a table, or supplied as a string
 * The second parameter is the path to the XSL file you want to use to tabulate the XML.
 * The third parameter is optional and allow us to supply arguments to Saxon to use when transforming the XML. More on this later;
 
